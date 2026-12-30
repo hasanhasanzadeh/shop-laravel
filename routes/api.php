@@ -14,5 +14,5 @@ Route::group(['prefix' => 'v1'], static function(){
     Route::post('verify', [AuthController::class, 'verify']);
 
     Route::resource('customers', CustomerController::class)->middleware(['auth:sanctum']);
-    Route::resource('blogs', BlogController::class);
+    Route::resource('blogs', BlogController::class)->middleware(['auth:sanctum']);
 });

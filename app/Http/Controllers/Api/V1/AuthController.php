@@ -29,7 +29,7 @@ class AuthController extends Controller
 
        event(new SendOtpCodeEvent($user,$otp->code));
 
-       return  ApiResponse::success(data:BlogResource::make($this->authService->login($request)),message:'خوش آمدید',status:201);
+       return  ApiResponse::success(message:'کد برای موبایل شما ارسال شد',status:201);
     }
 
     public function verify(VerifyApiRequest $req): JsonResponse

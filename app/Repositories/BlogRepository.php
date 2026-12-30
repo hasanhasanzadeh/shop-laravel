@@ -6,6 +6,7 @@ use App\Helpers\Helper;
 use App\Models\Blog;
 use App\Repositories\Interfaces\BlogRepositoryInterface;
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Throwable;
 
@@ -60,7 +61,10 @@ class BlogRepository implements BlogRepositoryInterface
     {
         $data = $this->normalizeBlogData($data);
         return DB::transaction(static function () use ($data): Blog {
-            $blog = Blog::query()->create($data);
+//            $data['user_id'] = Auth::user()->id;
+//            $blog = Blog::query()->create($data);
+            $user = Auth::user();
+            $blog=$user->blogs()->create($data);
             if (isset($data['photo'])) {
                 $path = str_replace('public', 'storage', $data['photo']->store('public/blogs'));
                 $blog->photo()->create(['file_path' => $path]);
@@ -84,7 +88,7 @@ class BlogRepository implements BlogRepositoryInterface
             $blog->update($data);
             if (isset($data['photo'])) {
                 if ($blog->photo) {
-                    Helper::deleteFile($blog->photo->url);
+                    Helper::deleteFile($blog->photo);
                     $blog->photo()->delete();
                 }
                 $path = str_replace('public', 'storage', $data['photo']->store('public/blogs'));

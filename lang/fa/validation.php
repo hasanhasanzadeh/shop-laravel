@@ -184,8 +184,9 @@ return [
         'is_active' => 'فعال',
         'birthday' => 'تاریخ تولد',
         'mobile' => 'موبایل',
-        'email'=>'ایمیل',
-        'password'=>'رمز عبور',
+        'email' => 'ایمیل',
+        'password' => 'رمز عبور',
+        'code' => 'کد',
         'title' => 'عنوان',
         'slug' => 'نامک (نام کوتاه)',
         'description' => 'توضیحات',
@@ -193,6 +194,7 @@ return [
         'status' => 'وضعیت',
         'order' => 'ترتیب',
         'start_date' => 'تاریخ شروع',
+        'photo' => 'تصویر',
     ],
 
 ];

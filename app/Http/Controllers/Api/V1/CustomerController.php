@@ -6,8 +6,8 @@ use App\Helpers\ApiResponse;
 use App\Http\ApiRequests\Customer\CreateCustomerApiRequest;
 use App\Http\ApiRequests\Customer\UpdateCustomerApiRequest;
 use App\Http\Controllers\Controller;
-use App\Http\Resources\User\BlogCollection;
-use App\Http\Resources\User\BlogResource;
+use App\Http\Resources\User\UserCollection;
+use App\Http\Resources\User\UserResource;
 use App\Services\CustomerService;
 use Exception;
 use Illuminate\Http\JsonResponse;
@@ -22,19 +22,19 @@ class CustomerController extends Controller
     public function index(Request $request): JsonResponse
     {
         $customers = $this->customerService->getAll($request->toArray());
-        return ApiResponse::success(data:new BlogCollection($customers));
+        return ApiResponse::success(data:new UserCollection($customers));
     }
 
     public function show($id): JsonResponse
     {
         $customer = $this->customerService->find($id);
-        return ApiResponse::success(data: new BlogResource($customer));
+        return ApiResponse::success(data: new UserResource($customer));
     }
 
     public function store(CreateCustomerApiRequest $data): JsonResponse
     {
         $customer = $this->customerService->create($data->toArray());
-        return ApiResponse::success(data: new BlogResource($customer));
+        return ApiResponse::success(data: new UserResource($customer));
     }
 
     /**
@@ -43,7 +43,7 @@ class CustomerController extends Controller
     public function update(UpdateCustomerApiRequest $data, $id): JsonResponse
     {
         $customer = $this->customerService->update($data->toArray(),$id);
-        return ApiResponse::success(data: new BlogResource($customer));
+        return ApiResponse::success(data: new UserResource($customer));
     }
 
     /**
@@ -70,6 +70,6 @@ class CustomerController extends Controller
     public function restore($id): JsonResponse
     {
         $customer = $this->customerService->restore($id);
-        return ApiResponse::success(data: new BlogResource($customer));
+        return ApiResponse::success(data: new UserResource($customer));
     }
 }
